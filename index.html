@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Lubri-Loy App - Inventario y Pedidos WhatsApp</title>
+    <title>Lubri-Loy App - Inventario y Pedidos WhatsApp</title><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#d97706">
+<link rel="apple-touch-icon" href="logo.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide Icons -->
@@ -932,5 +934,12 @@
             fileReader.readAsText(event.target.files[0]);
         }
     </script>
+    <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js');
+    });
+  }
+</script>
 </body>
 </html>
